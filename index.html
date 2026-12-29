@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b91c1c">
+<title>Koperasi Desa Merah Putih Poncoruso</title>
+<style>
+:root{--red:#b91c1c;--red2:#dc2626;--ink:#252a34;--muted:#667085;--line:#e7e9ee;--bg:#f6f7f9;--gold:#b58a32;--green:#137547;--amber:#a15c00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(115deg,#991b1b,#dc2626);color:white;padding:25px 18px 22px;border-bottom:5px solid #f0c96a}
+.head{max-width:1120px;margin:auto;display:flex;align-items:center;gap:15px}.mark{width:54px;height:54px;border:2px solid #fff9;border-radius:15px;display:grid;place-items:center;font-size:25px;font-weight:800;background:#ffffff18}
+h1{font-size:clamp(20px,4vw,29px);line-height:1.2;margin:0 0 5px}.sub{opacity:.9;margin:0;font-size:13px}
+main{max-width:1120px;margin:22px auto;padding:0 16px 50px}.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:white;color:#454b55;padding:11px 16px;border-radius:11px;font-weight:700;cursor:pointer}.tab.active{background:var(--red);border-color:var(--red);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #1c243008}
+h2{font-size:20px;margin:0 0 5px}h3{font-size:16px;margin:0 0 12px}.muted,.hint{color:var(--muted);font-size:13px}.hint{margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:650;font-size:13px}
+input,textarea,select{width:100%;border:1px solid #d6dae1;border-radius:9px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--red2);box-shadow:0 0 0 3px #dc26261a}
+textarea{min-height:75px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+button,.btn{border:0;border-radius:9px;padding:10px 15px;font:700 14px inherit;cursor:pointer;background:var(--red);color:white}
+button.secondary{background:#f1f2f5;color:#343a45;border:1px solid var(--line)}button.danger{background:#7f1d1d}button.gold{background:#8a6825}
+button:disabled{opacity:.55;cursor:not-allowed}.status{border-radius:13px;padding:17px;margin-top:15px;border:1px solid var(--line);background:#fafafa}
+.status.ok{background:#effaf4;border-color:#b8e5c9}.status.wait{background:#fff7ed;border-color:#f5d3a8}.status h3{margin:0 0 5px}.status.ok h3{color:var(--green)}.status.wait h3{color:var(--amber)}
+.countdown{font-size:clamp(20px,4vw,30px);font-weight:800;letter-spacing:.02em;margin:7px 0;color:#7c3d00;font-variant-numeric:tabular-nums}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{background:#f1f2f5;border-radius:30px;padding:5px 10px;font-size:12px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{border-collapse:collapse;width:100%;min-width:680px;background:white}th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);font-size:13px}th{background:#fafafa;color:#525866;white-space:nowrap}tr:last-child td{border-bottom:0}
+.notice{background:#fff8e8;border:1px solid #f0dfb6;padding:12px;border-radius:10px;font-size:13px;color:#6c5016;margin-top:12px}
+.error{color:#b42318;font-size:13px;min-height:17px}.hidden{display:none!important}.checkline{display:flex;align-items:flex-start;gap:9px;font-size:13px}.checkline input{width:auto;margin-top:4px}
+footer{text-align:center;color:#7a808a;font-size:12px;padding:15px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:16px}.head{align-items:flex-start}.mark{flex:0 0 48px;width:48px;height:48px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 7px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="mark">KD</div><div><h1>Koperasi Desa Merah Putih Poncoruso</h1><p class="sub">Layanan distribusi dan pengecekan kuota LPG 3 kg berbasis NIK</p></div></div></header>
+<main>
+<nav class="tabs" aria-label="Menu utama">
+<button class="tab active" data-tab="buyer">Cek NIK (Pembeli)</button>
+<button class="tab" data-tab="manager">Input Pembelian (Pengelola)</button>
+</nav>
+
+<section id="buyer" class="panel active">
+<div class="card">
+<h2>Cek status pembelian LPG 3 kg</h2><p class="muted">Masukkan NIK 16 digit untuk melihat kelayakan pembelian dan riwayat transaksi.</p>
+<div class="field" style="max-width:520px;margin-top:16px"><label for="checkNik">Nomor Induk Kependudukan (NIK)</label><input id="checkNik" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="Contoh: 330xxxxxxxxxxxxx"><div class="error" id="nikError" aria-live="polite"></div></div>
+<div class="actions"><button id="checkBtn">Cek Status</button><button class="secondary" id="clearCheck">Bersihkan</button></div>
+<div id="buyerResult" aria-live="polite"></div>
+</div>
+<div class="notice"><b>Aturan kuota:</b> satu NIK dapat membeli maksimal 1 tabung LPG 3 kg dalam satu periode tunggu 7 × 24 jam sejak transaksi terakhir. Pembelian berikutnya dapat dilakukan setelah tepat 7 × 24 jam berlalu. Waktu mengikuti jam perangkat/browser (atur zona waktu perangkat ke WIB/Asia-Jakarta).</div>
+</section>
+
+<section id="manager" class="panel">
+<div id="loginCard" class="card">
+<h2>Akses pengelola koperasi</h2><p class="muted">Masukkan PIN untuk membuka formulir pencatatan transaksi.</p>
+<div class="field" style="max-width:380px;margin-top:14px"><label for="pin">PIN Pengelola</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN"></div>
+<div class="actions"><button id="loginBtn">Masuk</button></div><div class="error" id="loginError"></div>
+<div class="notice">Simulasi frontend: PIN 999333 hanya pengunci tampilan, bukan keamanan sungguhan. Jangan gunakan untuk melindungi data produksi. Terapkan autentikasi dan otorisasi di backend.</div>
+</div>
+
+<div id="managerApp" class="hidden">
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2>Input pembelian LPG 3 kg</h2><p class="muted">Pencatatan transaksi dan validasi masa tunggu NIK.</p></div><button class="secondary" id="logoutBtn">Keluar</button></div>
+<form id="purchaseForm">
+<div class="grid" style="margin-top:16px">
+<div class="field"><label for="purchaseNik">NIK (16 digit) *</label><input id="purchaseNik" inputmode="numeric" maxlength="16" required placeholder="16 digit angka"><div class="error" id="purchaseNikError"></div></div>
+<div class="field"><label for="residentName">Nama warga (opsional)</label><input id="residentName" maxlength="100" placeholder="Nama warga"></div>
+<div class="field"><label for="purchaseAt">Tanggal & waktu pembelian *</label><input id="purchaseAt" type="datetime-local" required></div>
+<div class="field"><label for="quantity">Jumlah tabung *</label><input id="quantity" type="number" min="1" max="99" step="1" value="1" required></div>
+<div class="field full"><label for="note">Catatan / petugas</label><textarea id="note" maxlength="500" placeholder="Nama petugas atau keterangan transaksi"></textarea></div>
+</div>
+<div id="validationInfo" class="hidden"></div>
+<label class="checkline" style="margin-top:13px"><input type="checkbox" id="override"><span><b>Override darurat:</b> saya memahami NIK ini masih dalam masa tunggu dan menyetujui pencatatan transaksi di luar aturan normal. Wajib ada alasan pada catatan.</span></label>
+<div class="actions"><button type="submit">Simpan Pembelian</button><button type="button" class="secondary" id="resetForm">Kosongkan Form</button></div>
+<p class="hint">Transaksi normal dibatasi maksimal 1 tabung per NIK dalam setiap 7 × 24 jam. Override hanya untuk pencatatan keadaan khusus dan akan ditandai di riwayat.</p>
+</form>
+</div>
+
+<div class="card">
+<h2>Rekap transaksi</h2>
+<div class="grid" style="margin:14px 0">
+<div class="field"><label for="searchNik">Cari NIK</label><input id="searchNik" placeholder="Ketik NIK untuk mencari"></div>
+<div class="field"><label for="filterStatus">Filter status</label><select id="filterStatus"><option value="all">Semua transaksi</option><option value="normal">Normal</option><option value="override">Override darurat</option></select></div>
+</div>
+<div class="pills"><span class="pill" id="todayCount">Transaksi hari ini: 0</span><span class="pill" id="totalCount">Total riwayat: 0</span></div>
+<h3>Transaksi hari ini</h3><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>NIK</th><th>Nama</th><th>Jumlah</th><th>Catatan</th></tr></thead><tbody id="todayRows"></tbody></table></div>
+<h3 style="margin-top:20px">Seluruh riwayat</h3><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>NIK</th><th>Nama</th><th>Jumlah</th><th>Status</th><th>Catatan</th></tr></thead><tbody id="allRows"></tbody></table></div>
+<div class="actions"><button class="secondary" id="exportJson">Export JSON</button><button class="secondary" id="exportCsv">Export CSV</button><button class="gold" id="sampleData">Muat Data Contoh</button><button class="danger" id="deleteData">Reset / Hapus Data Uji Coba</button></div>
+<div class="notice">Data disimpan di localStorage browser ini saja. Data tidak tersinkron ke perangkat lain dan dapat hilang jika penyimpanan browser dibersihkan. Untuk penggunaan nyata, pindahkan operasi penyimpanan ke REST API/Supabase/Firebase dan lakukan validasi kuota secara atomik di server.</div>
+</div>
+</div>
+</section>
+</main>
+<footer>Koperasi Desa Merah Putih Poncoruso · Simulasi aplikasi pencatatan LPG 3 kg</footer>
+
+<script>
+(() => {
+'use strict';
+const STORAGE_KEY = 'kdmp_poncoruso_lpg_transactions_v1';
+const COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+let transactions = [];
+let countdownTimer = null;
+const $ = id => document.getElementById(id);
+
+// Ganti fungsi repository ini dengan pemanggilan REST API/Supabase/Firebase saat backend tersedia.
+const repository = {
+  load() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.filter(x => x && typeof x === 'object') : [];
+    } catch { return []; }
+  },
+  save(rows) { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows)); }
+};
+const validNik = nik => /^\d{16}$/.test(nik);
+const cleanNik = value => String(value || '').replace(/\D/g, '').slice(0, 16);
+const parseTime = value => {
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+};
+const fmt = value => {
+  const d = parseTime(value);
+  return d ? new Intl.DateTimeFormat('id-ID', {dateStyle:'medium', timeStyle:'short'}).format(d) : '-';
+};
+const sameLocalDay = (a,b) => {
+  const x = new Date(a), y = new Date(b);
+  return x.getFullYear()===y.getFullYear() && x.getMonth()===y.getMonth() && x.getDate()===y.getDate();
+};
+const escapeCsv = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+
+function getNikHistory(nik) {
+  return transactions.filter(t => t.nik === nik && parseTime(t.purchasedAt))
+    .sort((a,b) => new Date(b.purchasedAt)-new Date(a.purchasedAt));
+}
+function eligibility(nik, at = new Date()) {
+  const history = getNikHistory(nik);
+  if (!history.length) return {allowed:true, nextAt:null, last:null, history};
+  const last = history[0], lastDate = parseTime(last.purchasedAt);
+  const nextAt = new Date(lastDate.getTime() + COOLDOWN_MS);
+  return {allowed:at.getTime() >= nextAt.getTime(), nextAt, last, history};
+}
+function countdown(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const seconds = total % 60;
+  return `${days} hari ${String(hours).padStart(2,'0')} jam ${String(minutes).padStart(2,'0')} menit ${String(seconds).padStart(2,'0')} detik`;
+}
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function cell(row, value) { const td = document.createElement('td'); td.textContent = value ?? '-'; row.appendChild(td); return td; }
+
+function showBuyerStatus(nik) {
+  const host = $('buyerResult');
+  host.replaceChildren();
+  if (!validNik(nik)) { $('nikError').textContent = 'NIK harus terdiri dari tepat 16 digit angka.'; return; }
+  $('nikError').textContent = '';
+  const result = eligibility(nik);
+  const box = el('div', undefined, 'status ' + (result.allowed ? 'ok' : 'wait'));
+  box.appendChild(el('h3', result.allowed ? '✓ BISA MEMBELI' : '⏳ BELUM BISA MEMBELI'));
+  box.appendChild(el('p', result.allowed
+    ? (result.last ? 'Masa tunggu dari transaksi terakhir telah selesai.' : 'Belum ditemukan riwayat pembelian untuk NIK ini.')
+    : 'NIK masih dalam masa tunggu 7 × 24 jam sejak pembelian terakhir.'));
+  if (!result.allowed) {
+    const timer = el('div', countdown(result.nextAt - new Date()), 'countdown');
+    timer.id = 'liveCountdown';
+    box.appendChild(timer);
+    box.appendChild(el('p', 'Boleh membeli mulai: ' + fmt(result.nextAt.toISOString())));
+  } else if (result.last) {
+    box.appendChild(el('p', 'Waktu boleh membeli berikutnya: sekarang.'));
+  }
+  if (result.last) box.appendChild(el('p', 'Pembelian terakhir: ' + fmt(result.last.purchasedAt)));
+  host.appendChild(box);
+  const title = el('h3', 'Riwayat pembelian NIK');
+  title.style.marginTop = '18px';
+  host.appendChild(title);
+  if (!result.history.length) host.appendChild(el('p', 'Belum ada transaksi untuk NIK ini.', 'muted'));
+  else {
+    const wrap = el('div', undefined, 'table-wrap');
+    const table = document.createElement('table');
+    const head = document.createElement('thead'), hr = document.createElement('tr');
+    ['Tanggal & waktu','Jumlah','Nama / catatan'].forEach(v => hr.appendChild(el('th',v)));
+    head.appendChild(hr); table.appendChild(head);
+    const body = document.createElement('tbody');
+    result.history.forEach(t => {
+      const tr = document.createElement('tr');
+      cell(tr, fmt(t.purchasedAt)); cell(tr, `${t.quantity} tabung`);
+      cell(tr, [t.name, t.note].filter(Boolean).join(' · ') || '-');
+      body.appendChild(tr);
+    });
+    table.appendChild(body); wrap.appendChild(table); host.appendChild(wrap);
+  }
+  clearInterval(countdownTimer);
+  if (!result.allowed) countdownTimer = setInterval(() => {
+    const timer = $('liveCountdown');
+    if (!timer) { clearInterval(countdownTimer); return; }
+    const remaining = result.nextAt - new Date();
+    if (remaining <= 0) { clearInterval(countdownTimer); showBuyerStatus(nik); }
+    else timer.textContent = countdown(remaining);
+  }, 1000);
+}
+
+function renderTables() {
+  const today = new Date();
+  const todays = transactions.filter(t => parseTime(t.purchasedAt) && sameLocalDay(t.purchasedAt, today))
+    .sort((a,b)=>new Date(b.purchasedAt)-new Date(a.purchasedAt));
+  const search = $('searchNik').value.trim();
+  const filter = $('filterStatus').value;
+  const filtered = [...transactions].filter(t => (!search || String(t.nik).includes(search)) &&
+    (filter==='all' || (filter==='override' ? t.override : !t.override)))
+    .sort((a,b)=>new Date(b.purchasedAt)-new Date(a.purchasedAt));
+  $('todayCount').textContent = `Transaksi hari ini: ${todays.length}`;
+  $('totalCount').textContent = `Total riwayat: ${transactions.length}`;
+  const fill = (target, rows, includeStatus) => {
+    target.replaceChildren();
+    if (!rows.length) { const tr=document.createElement('tr'), td=el('td','Belum ada data.'); td.colSpan=includeStatus?6:5; tr.appendChild(td); target.appendChild(tr); return; }
+    rows.forEach(t => {
+      const tr=document.createElement('tr');
+      cell(tr,fmt(t.purchasedAt)); cell(tr,t.nik); cell(tr,t.name || '-'); cell(tr,`${t.quantity} tabung`);
+      if(includeStatus) cell(tr,t.override?'Override darurat':'Normal');
+      cell(tr,t.note || '-'); target.appendChild(tr);
+    });
+  };
+  fill($('todayRows'),todays,false); fill($('allRows'),filtered,true);
+}
+function persistAndRender() { repository.save(transactions); renderTables(); }
+function download(filename, content, type) {
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+function setDefaultDate() {
+  const d = new Date();
+  const local = new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+  $('purchaseAt').value = local;
+}
+function updateManagerValidation() {
+  const nik = $('purchaseNik').value.trim(), info = $('validationInfo');
+  info.replaceChildren(); info.classList.add('hidden');
+  if (!validNik(nik)) return;
+  const result = eligibility(nik, parseTime($('purchaseAt').value) || new Date());
+  info.classList.remove('hidden'); info.className = 'status ' + (result.allowed?'ok':'wait');
+  info.appendChild(el('b', result.allowed?'NIK memenuhi aturan masa tunggu.':'NIK masih dalam masa tunggu.'));
+  if (!result.allowed) info.appendChild(el('p','Waktu boleh membeli: '+fmt(result.nextAt.toISOString())));
+}
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===name));
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+
+$('checkNik').addEventListener('input', e => {
+  e.target.value=cleanNik(e.target.value);
+  $('nikError').textContent='';
+  clearTimeout(window.__nikDebounce);
+  if(e.target.value.length===16) window.__nikDebounce=setTimeout(()=>showBuyerStatus(e.target.value),450);
+});
+$('checkBtn').addEventListener('click',()=>showBuyerStatus($('checkNik').value.trim()));
+$('clearCheck').addEventListener('click',()=>{$('checkNik').value='';$('buyerResult').replaceChildren();$('nikError').textContent='';clearInterval(countdownTimer);});
+$('loginBtn').addEventListener('click',()=>{
+  if($('pin').value==='999333') { $('loginCard').classList.add('hidden'); $('managerApp').classList.remove('hidden'); $('loginError').textContent=''; renderTables(); }
+  else $('loginError').textContent='PIN tidak sesuai.';
+});
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click();});
+$('logoutBtn').addEventListener('click',()=>{$('managerApp').classList.add('hidden');$('loginCard').classList.remove('hidden');$('pin').value='';});
+$('purchaseNik').addEventListener('input',e=>{e.target.value=cleanNik(e.target.value);$('purchaseNikError').textContent='';updateManagerValidation();});
+$('purchaseAt').addEventListener('change',updateManagerValidation);
+$('override').addEventListener('change',updateManagerValidation);
+$('purchaseForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nik=$('purchaseNik').value.trim(), at=parseTime($('purchaseAt').value), quantity=Number($('quantity').value);
+  $('purchaseNikError').textContent='';
+  if(!validNik(nik)) {$('purchaseNikError').textContent='NIK harus tepat 16 digit angka.';return;}
+  if(!at || at.getTime()>Date.now()+60000) { alert('Tanggal/waktu tidak valid atau tidak boleh di masa depan.'); return; }
+  if(!Number.isInteger(quantity)||quantity<1||quantity>99){alert('Jumlah tabung harus berupa bilangan bulat 1–99.');return;}
+  const result=eligibility(nik,at), override=$('override').checked, note=$('note').value.trim();
+  if(!result.allowed && !override){alert('Transaksi diblokir: NIK masih dalam masa tunggu 7 × 24 jam. Centang override darurat dan isi alasan di catatan hanya jika benar-benar diperlukan.');return;}
+  if(!result.allowed && override && !note){alert('Untuk override darurat, wajib isi alasan pada Catatan / petugas.');return;}
+  const record={id: (crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),nik,name:$('residentName').value.trim(),purchasedAt:at.toISOString(),quantity,note,override,createdAt:new Date().toISOString()};
+  transactions.push(record); persistAndRender(); $('purchaseForm').reset(); $('quantity').value=1; $('override').checked=false; setDefaultDate(); $('validationInfo').classList.add('hidden');
+  alert('Transaksi berhasil disimpan di browser ini.');
+});
+$('resetForm').addEventListener('click',()=>{$('purchaseForm').reset();$('quantity').value=1;setDefaultDate();$('validationInfo').classList.add('hidden');$('purchaseNikError').textContent='';});
+$('searchNik').addEventListener('input',renderTables); $('filterStatus').addEventListener('change',renderTables);
+$('exportJson').addEventListener('click',()=>download('riwayat-lpg-poncoruso.json',JSON.stringify(transactions,null,2),'application/json'));
+$('exportCsv').addEventListener('click',()=>{
+  const columns=['id','nik','name','purchasedAt','quantity','note','override','createdAt'];
+  const csv=[columns.join(','),...transactions.map(t=>columns.map(k=>escapeCsv(t[k])).join(','))].join('\r\n');
+  download('riwayat-lpg-poncoruso.csv','\ufeff'+csv,'text/csv;charset=utf-8');
+});
+$('sampleData').addEventListener('click',()=>{
+  if(transactions.length && !confirm('Data contoh akan ditambahkan ke riwayat saat ini. Lanjutkan?'))return;
+  const now=Date.now();
+  const examples=[
+    {nik:'3301010101010001',name:'Siti Aminah',purchasedAt:new Date(now-2*86400000).toISOString(),quantity:1,note:'Petugas: Budi',override:false},
+    {nik:'3301010101010002',name:'Bambang',purchasedAt:new Date(now-9*86400000).toISOString(),quantity:1,note:'Pembelian reguler',override:false},
+    {nik:'3301010101010003',name:'Warga Contoh',purchasedAt:new Date(now-12*3600000).toISOString(),quantity:1,note:'Contoh override darurat',override:true}
+  ];
+  examples.forEach(x=>transactions.push({...x,id:'sample-'+Date.now()+'-'+Math.random(),createdAt:new Date().toISOString()}));
+  persistAndRender(); alert('Data contoh berhasil dimuat.');
+});
+$('deleteData').addEventListener('click',()=>{
+  if(!confirm('Hapus seluruh riwayat transaksi dari localStorage browser ini? Tindakan ini tidak dapat dibatalkan.'))return;
+  transactions=[]; persistAndRender(); $('buyerResult').replaceChildren(); alert('Data uji coba telah dihapus.');
+});
+
+transactions=repository.load();
+setDefaultDate();
+renderTables();
+})();
+</script>
+</body>
+</html>
